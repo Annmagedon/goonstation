@@ -1869,6 +1869,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("cholesterol"=3)
 	food_effects = list("food_hp_up", "food_brute")
 	meal_time_flags = FOOD::MEAL::DINNER
+	var/holy = FALSE
 
 	human
 		desc = "Made of people."
@@ -1901,6 +1902,52 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 		initial_reagents = list("cholesterol" = 3, "neurotoxin" = 10) // changeling blood boiled off
 		food_effects = list("food_hp_up_big", "food_brute") //helpful enzymes or something idk
 		meal_time_flags = FOOD::MEAL::FORBIDDEN_TREAT
+
+/obj/item/reagent_containers/food/snacks/steak/Attackby(obj/item/W, mob/user, params, is_special, silent)
+	if(!ishuman(user))
+		return ..()
+
+
+	var/mob/living/carbon/human/H = user
+	if(istype(W, /obj/item/bible) && H.traitHolder.hasTrait("training_chaplain"))
+		if(src.holy)
+			boutput(H, SPAN_NOTICE("The [src] has already been blessed"))
+			return ..()
+
+		src.holy = TRUE
+		src.name = "holy " + replacetext(src.name, "steak", "stake")
+
+		H.visible_message(
+			SPAN_NOTICE("[H] has blessed this steak into a holy stake!"),
+			SPAN_NOTICE("You has blessed this steak into a holy stake!")
+		)
+
+/obj/item/reagent_containers/food/snacks/steak/attack(mob/target, mob/user, def_zone, is_special, params)
+	if(user.a_intent != INTENT_HARM || !isliving(target))
+		return ..()
+
+	var/mob/living/bozo = target
+
+	if(isvampire(bozo) || isvampiricthrall(bozo))
+		// steaked at the heart
+		take_bleeding_damage(bozo, user, rand(3,5), damage_type=DAMAGE_STAB, bloodsplatter=TRUE)
+		bozo.organHolder?.damage_organs(brute=1, organs=list("heart"))
+
+		user.tri_message(bozo,
+			SPAN_COMBAT("[user] <i>steaks</i> [bozo] in [his_or_her(bozo)] the heart!"),
+			SPAN_COMBAT("You <i>steaks</i> [bozo] in [his_or_her(bozo)] the heart!"),
+			SPAN_COMBAT("[bozo == user ? "You" : user]  <i>steaks</i> you in the heart!")
+		)
+
+		JOB_XP(user, "Chaplain", 2)
+		JOB_XP(user, "Chef", 2)
+
+/obj/item/reagent_containers/food/snacks/steak/Eat(mob/M, mob/user, bypass_utensils)
+	. = ..()
+	if(. && (isvampire(M) || isvampiricthrall(M)))
+		var/mob/living/bozo = M
+		bozo.contract_disease(/datum/ailment/disease/food_poisoning, null, null, bypass_resistance = TRUE)
+		bozo.nauseate(6)
 
 /obj/item/reagent_containers/food/snacks/turkey
 	name = "roast turkey"
