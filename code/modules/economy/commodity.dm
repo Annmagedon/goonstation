@@ -84,7 +84,7 @@
 /datum/commodity/honey
 	comname = "Space Honey"
 	comtype = /obj/item/reagent_containers/food/snacks/ingredient/honey
-	desc_buy = "Nectar yields this year have made honey imports desirable to space-bee hives."
+	desc_buy = "Meager nectar yields this year have made honey imports desirable to space-bee hives."
 	onmarket = 1
 	price = PAY::TRADESMAN
 
