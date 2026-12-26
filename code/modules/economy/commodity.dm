@@ -53,7 +53,7 @@
 	comname = "Robot Parts"
 	comtype = /obj/item/parts/robot_parts
 	desc_buy = "The Hafgan Heavy Industries Corporation is expanding its operations and is in need of some robot parts"
-	desc_buy_demand = "Cyborgs on station NT-Ω have faced major ,malfunction, they are in desprate need of some more robot parts"
+	desc_buy_demand = "Cyborgs on station NT-Ω have faced major malfunction, they are in desprate need of some more robot parts"
 	onmarket = 1
 	price = PAY::DOCTORATE/5
 
