@@ -52,7 +52,7 @@
 /datum/commodity/robotics
 	comname = "Robot Parts"
 	comtype = /obj/item/parts/robot_parts
-	desc_buy = "The Hafgan Heavy Industries Corporation is expanding its operations and is in need of some robot parts"
+	desc_buy = "The Red Tide Holdings Corporation is expanding its operations and is in need of some robot parts"
 	desc_buy_demand = "Cyborgs on station NT-Ω have faced major malfunctions; they are in desperate need of some more robot parts"
 	onmarket = 1
 	price = PAY::DOCTORATE/5
@@ -102,7 +102,7 @@
 	comname = "Material Bar"
 	comtype = /obj/item/material_piece
 	desc = "A Material Bar of some type."
-	desc_buy = "The BonkTek Consortium is currently gathering resources for a research project and is willing to buy this item"
+	desc_buy = "The Terra Nivium Company is currently gathering resources for a research project and is willing to buy this item"
 	desc_buy_demand = "A colony within the Mundus Gap district has had their main power reactor break down and needs this item for repairs"
 	onmarket = 1
 	price = PAY::UNTRAINED/2
@@ -114,7 +114,7 @@
 	comname = "Rock"
 	comtype = /obj/item/raw_material
 	desc = "An ore that has various practical uses in manufacturing and research."
-	desc_buy = "The BonkTek Consortium is currently gathering resources for a research project and is willing to buy this item"
+	desc_buy = "The Terra Nivium Company is currently gathering resources for a research project and is willing to buy this item"
 	desc_buy_demand = "A colony within the Mundus Gap district has had their main power reactor break down and needs this item for repairs"
 	onmarket = 0
 	price = PAY::UNTRAINED
