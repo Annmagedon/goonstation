@@ -1637,10 +1637,10 @@ TYPEINFO(/obj/item/broom/duelsweep)
 
 	disposing()
 		. = ..()
-		if(istype(src.othermode.othermode))
-			src.othermode.othermode = null
-
 		if(istype(src.othermode))
+			if(istype(src.othermode.othermode))
+				src.othermode.othermode = null
+
 			src.othermode = null
 
 TYPEINFO(/obj/item/mop/duelsweep)
@@ -1667,8 +1667,8 @@ TYPEINFO(/obj/item/mop/duelsweep)
 
 	disposing()
 		. = ..()
-		if(istype(src.othermode.othermode))
-			src.othermode.othermode = null
-
 		if(istype(src.othermode))
+			if(istype(src.othermode.othermode))
+				src.othermode.othermode = null
+
 			src.othermode = null
